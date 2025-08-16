@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Paradas · Registro</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Leaflet (mapa OSM) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- SheetJS para exportar Excel -->
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="app">
+    <!-- Pantalla de inicio -->
+    <section id="homeScreen" class="screen visible">
+      <div class="date" id="todayDate"></div>
+      <button id="startBtn" class="btn3d big">INICIO</button>
+    </section>
+
+    <!-- Pantalla de tracking -->
+    <section id="trackScreen" class="screen">
+      <button id="stopBtn" class="btn3d big">SALIMOS</button>
+      <div class="timer" id="liveTimer">00:00:00</div>
+      <div class="status" id="statusText">Esperando GPS…</div>
+      <div id="notesArea" class="notes-area hidden">
+        <h3>Nota para la parada detectada</h3>
+        <div class="note-addr" id="noteAddr"></div>
+        <textarea id="noteInput" placeholder="Escribe tu nota…"></textarea>
+        <button id="saveNoteBtn" class="btn small">Guardar nota</button>
+      </div>
+    </section>
+
+    <!-- Pantalla de resultados -->
+    <section id="resultsScreen" class="screen">
+      <h2>Resultados de hoy</h2>
+      <div class="actions">
+        <button id="downloadExcel" class="btn">Descargar Excel</button>
+        <button id="downloadCSV" class="btn">Descargar CSV</button>
+        <button id="showMap" class="btn">Ver mapa</button>
+      </div>
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Dirección</th>
+              <th>De</th>
+              <th>Tiempo</th>
+              <th>Acción</th>
+              <th>Notas</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Modal mapa -->
+    <div id="mapModal" class="modal hidden">
+      <div class="modal-content">
+        <span id="closeMap" class="close">&times;</span>
+        <div id="map" class="map"></div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
